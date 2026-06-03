@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basement Project — Ken & Urmila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F5F0E8;
+  --bg2: #EDE6D6;
+  --surface: #FDFAF4;
+  --surface2: #F0E9D8;
+  --border: rgba(100,80,40,0.12);
+  --border2: rgba(100,80,40,0.22);
+  --text: #2C2416;
+  --text2: #6B5C3E;
+  --text3: #A89678;
+  --accent: #5C7A2E;
+  --accent-light: #EAF0D8;
+  --accent-text: #3A5A18;
+  --blue: #2A5C8A;
+  --blue-light: #E0EEFA;
+  --amber: #8A4A14;
+  --amber-light: #FAE8D0;
+  --purple: #5C3A8A;
+  --purple-light: #EDE0FA;
+  --teal: #1A6A54;
+  --teal-light: #D8F0E8;
+  --red: #A32D2D;
+  --red-light: #FCEAEA;
+  --shadow: 0 2px 12px rgba(80,50,10,0.08);
+  --shadow-lg: 0 8px 32px rgba(80,50,10,0.13);
+}
+
+[data-theme="dark"] {
+  --bg: #1C1710;
+  --bg2: #242018;
+  --surface: #2C2416;
+  --surface2: #352C1C;
+  --border: rgba(255,220,140,0.1);
+  --border2: rgba(255,220,140,0.18);
+  --text: #F5EDD8;
+  --text2: #C4A97A;
+  --text3: #7A6448;
+  --accent: #8AB04A;
+  --accent-light: #2A3A14;
+  --accent-text: #B0D870;
+  --blue: #6AAAD8;
+  --blue-light: #1A2C3C;
+  --amber: #D8884A;
+  --amber-light: #3A2010;
+  --purple: #A87AD8;
+  --purple-light: #2A1A3C;
+  --teal: #4ADAB0;
+  --teal-light: #0A2820;
+  --red: #E07070;
+  --red-light: #3C1010;
+  --shadow: 0 2px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* HEADER */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+  transition: background 0.3s, border-color 0.3s;
+}
+.header-left h1 {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+.header-left p { font-size: 12px; color: var(--text3); margin-top: 1px; font-family: 'DM Mono', monospace; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.progress-pill {
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  background: var(--accent-light);
+  color: var(--accent-text);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s;
+}
+.theme-toggle {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+.theme-toggle:hover { background: var(--border2); }
+
+/* QUOTE BANNER */
+.quote-banner {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: var(--shadow);
+  animation: fadeSlideIn 0.5s ease both;
+}
+.quote-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+.quote-text { font-family: 'Lora', serif; font-style: italic; font-size: 15px; color: var(--text2); line-height: 1.6; }
+.quote-attr { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); margin-top: 4px; font-style: normal; }
+
+/* MAIN */
+main { max-width: 780px; margin: 0 auto; padding: 1.75rem 1.5rem 4rem; }
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 5px;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow);
+  transition: background 0.3s;
+}
+.tab {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: none;
+  color: var(--text2);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.tab.active { background: var(--text); color: var(--bg); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.tab:hover:not(.active) { background: var(--surface2); color: var(--text); }
+
+/* TAB CONTENT */
+.section { display: none; animation: fadeSlideIn 0.3s ease both; }
+.section.active { display: block; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* PHASE CARDS */
+.phase-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.2s;
+}
+.phase-card:hover { box-shadow: var(--shadow-lg); }
+.phase-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.phase-badge { font-size: 11px; font-weight: 600; font-family: 'DM Mono', monospace; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+.phase-title { font-family: 'Lora', serif; font-size: 17px; font-weight: 600; color: var(--text); }
+.phase-desc { font-size: 13px; color: var(--text2); margin-bottom: 1rem; line-height: 1.6; }
+.task { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); transition: background 0.15s; border-radius: 4px; }
+.task:first-of-type { border-top: none; }
+.task input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+.task label { font-size: 14px; color: var(--text); cursor: pointer; line-height: 1.5; transition: color 0.2s; }
+.task label.done { color: var(--text3); text-decoration: line-through; }
+.bar-wrap { height: 6px; background: var(--surface2); border-radius: 3px; margin: 14px 0 5px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--teal)); transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+.bar-label { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+.phase-complete-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600;
+  background: var(--teal-light); color: var(--teal);
+  padding: 4px 12px; border-radius: 20px;
+  margin-top: 10px;
+  animation: popIn 0.4s cubic-bezier(.175,.885,.32,1.275) both;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ZONES */
+.zone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+.zone-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--shadow);
+}
+.zone-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.zone-card.cleared { border-color: var(--accent); background: var(--accent-light); }
+.zone-card .zi { font-size: 30px; margin-bottom: 8px; transition: transform 0.2s; }
+.zone-card:hover .zi { transform: scale(1.1); }
+.zone-card .zn { font-size: 13px; font-weight: 600; font-family: 'Lora', serif; }
+.zone-card .zs { font-size: 11px; color: var(--text3); margin-top: 3px; font-family: 'DM Mono', monospace; }
+.zone-card.cleared .zs { color: var(--accent-text); font-weight: 500; }
+
+/* SELL */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.25rem; }
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: background 0.3s;
+}
+.stat-n { font-size: 26px; font-weight: 600; font-family: 'Lora', serif; color: var(--text); }
+.stat-l { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; margin-top: 2px; }
+.sell-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.sell-form p { font-size: 13px; color: var(--text2); margin-bottom: 12px; }
+.form-row { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.form-row input, .form-row select {
+  flex: 1; min-width: 120px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif;
+  padding: 9px 12px;
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, background 0.3s;
+}
+.form-row input:focus, .form-row select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(92,122,46,0.1); }
+.btn-add {
+  font-size: 13px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+  padding: 9px 20px;
+  background: var(--text);
+  color: var(--bg);
+  border: none; border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn-add:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-add:active { transform: translateY(0); }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+th { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text3); text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); font-weight: 400; background: var(--surface2); }
+td { font-size: 13px; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; color: var(--text); }
+tr:last-child td { border-bottom: none; }
+tr { transition: background 0.15s; }
+tr:hover td { background: var(--surface2); }
+.badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; font-family: 'DM Mono', monospace; }
+.b-pending { background: var(--amber-light); color: var(--amber); }
+.b-listed  { background: var(--blue-light); color: var(--blue); }
+.b-sold    { background: var(--teal-light); color: var(--teal); }
+.b-donate  { background: var(--surface2); color: var(--text2); }
+.del-btn { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 6px; transition: all 0.15s; }
+.del-btn:hover { color: var(--red); background: var(--red-light); }
+.empty { text-align: center; padding: 2.5rem; color: var(--text3); font-size: 14px; }
+.empty span { font-size: 36px; display: block; margin-bottom: 10px; }
+
+/* RULES */
+.rules-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+.rule { display: flex; gap: 14px; padding: 14px 1.5rem; border-bottom: 1px solid var(--border); align-items: flex-start; transition: background 0.15s; }
+.rule:hover { background: var(--surface2); }
+.rule:last-child { border-bottom: none; }
+.rule-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.rule-text { font-size: 14px; line-height: 1.55; color: var(--text); }
+
+/* CONFETTI CANVAS */
+#confetti-canvas {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 9999;
+}
+
+@media (max-width: 520px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  header { padding: 1rem; }
+  .header-left h1 { font-size: 16px; }
+  main { padding: 1rem 1rem 3rem; }
+  .tab { font-size: 12px; padding: 8px 4px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header>
+  <div class="header-left">
+    <h1>🏠 Basement Project</h1>
+    <p>A project for Ken &amp; Urmila — one step at a time.</p>
+  </div>
+  <div class="header-right">
+    <div class="progress-pill" id="overall-progress">0% complete</div>
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+  </div>
+</header>
+
+<main>
+  <div class="quote-banner" id="quote-banner">
+    <div class="quote-icon" id="quote-icon"></div>
+    <div>
+      <div class="quote-text" id="quote-text"></div>
+      <div class="quote-attr" id="quote-attr"></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('phases')">📋 Phases</button>
+    <button class="tab" onclick="switchTab('zones')">🗺 Zones</button>
+    <button class="tab" onclick="switchTab('sell')">🏷 Sell list</button>
+    <button class="tab" onclick="switchTab('rules')">📌 Ground rules</button>
+  </div>
+
+  <div id="tab-phases" class="section active"><div id="phases-container"></div></div>
+  <div id="tab-zones" class="section">
+    <p style="font-size:14px; color:var(--text2); margin-bottom:1.25rem;">Tap a zone to mark it as cleared when you've reclaimed it. 🎉</p>
+    <div class="zone-grid" id="zone-grid"></div>
+  </div>
+  <div id="tab-sell" class="section">
+    <div class="stats-row" id="sell-stats"></div>
+    <div class="sell-form">
+      <p>Add an item to the sell list (Urmila's domain 😄)</p>
+      <div class="form-row">
+        <input type="text" id="item-name" placeholder="Item name" />
+        <input type="text" id="item-price" placeholder="Asking price (e.g. $40)" style="max-width:160px;" />
+        <select id="item-status">
+          <option value="pending">To list</option>
+          <option value="listed">Listed</option>
+          <option value="sold">Sold ✓</option>
+          <option value="donate">Donate instead</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <input type="text" id="item-platform" placeholder="Platform (FB Marketplace, Kijiji…)" />
+        <input type="text" id="item-deadline" placeholder="Deadline (e.g. Aug 31)" />
+      </div>
+      <button class="btn-add" onclick="addSellItem()">+ Add item</button>
+    </div>
+    <div id="sell-list-container"></div>
+  </div>
+  <div id="tab-rules" class="section">
+    <p style="font-size:14px; color:var(--text2); margin-bottom:1.25rem;">Agreed-upon rules to keep you both sane through this process.</p>
+    <div class="rules-card" id="rules-container"></div>
+  </div>
+</main>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const PHASES = [
+  { title:"Zone map", badge:"Start here", badgeStyle:"background:var(--blue-light);color:var(--blue);",
+    desc:"Before touching anything, define where each zone lives. Walk the basement and agree on boundaries.",
+    tasks:["Walk the basement together and sketch the 5 zones (TV, kids, pool table, projector, storage)","Agree on a dedicated staging area — a clear spot to sort items as you go","Take 'before' photos of every corner (you'll want these later!)","Set a realistic first session — 2 hours max"] },
+  { title:"Quick wins", badge:"Weekend 1", badgeStyle:"background:var(--accent-light);color:var(--accent-text);",
+    desc:"Only target obvious trash and things clearly in the wrong place. Don't make hard decisions yet.",
+    tasks:["Bring 2 garbage bags — one for trash, one for donate","Remove anything visibly broken or expired","Pull out anything that belongs upstairs (clothes, kitchen items, etc.)","Do NOT touch the 'hard' sentimental or unsorted boxes yet","Celebrate: count the bags you removed at the end"] },
+  { title:"The 4-bin sort", badge:"Weekend 2–3", badgeStyle:"background:var(--amber-light);color:var(--amber);",
+    desc:"Work through boxes and piles using the 4-bin system. Every item gets a decision.",
+    tasks:["Set up 4 labelled bins: Keep (basement), Keep (elsewhere), Sell, Donate/Trash","Uncover the pool table — make this your first goal","Work one zone per session — do not jump between zones","Urmila manages the Sell bin; Ken manages the Donate/Trash bin","Anything going in Sell gets added to the Sell List tab","Move 'Keep (elsewhere)' items out of the basement immediately"] },
+  { title:"Storage system", badge:"Weekend 4", badgeStyle:"background:var(--purple-light);color:var(--purple);",
+    desc:"Now that the excess is gone, build intentional storage so it doesn't creep back.",
+    tasks:["Measure remaining items and decide on shelving/bins needed","Buy storage (IKEA, Canadian Tire, etc.) — only after you know what you're storing","Label every bin and box clearly","Define the 'max capacity' rule: if new stuff comes in, something must leave","Take 'after' photos and compare to your before shots"] },
+  { title:"Restore the zones", badge:"The reward 🎉", badgeStyle:"background:var(--teal-light);color:var(--teal);",
+    desc:"Now bring the fun back. Reclaim your space.",
+    tasks:["Deep clean the floors and surfaces","Set up the TV/lounge area properly","Set up the kids' play corner","Get the pool table playable — a family game night to celebrate!","Test the projector for movie night","Agree on a monthly 'basement check' to keep it clear going forward"] }
+];
+
+const ZONES = [
+  {name:"TV lounge",icon:"📺",id:"tv"},{name:"Kids' corner",icon:"🧸",id:"kids"},
+  {name:"Pool table",icon:"🎱",id:"pool"},{name:"Projector room",icon:"🎬",id:"proj"},
+  {name:"Storage area",icon:"📦",id:"storage"}
+];
+
+const RULES = [
+  {icon:"⏱",text:"Sessions are max 2 hours. Stop on time even if mid-task — burnout kills momentum."},
+  {icon:"💛",text:"No pressure on sentimental items. If you can't decide, box it and label it 'revisit in 6 months'."},
+  {icon:"🏷",text:"Sell items get 60 days. After that, they get donated — no exceptions. This prevents a new pile."},
+  {icon:"🤝",text:"Urmila owns the Sell list. Ken owns the Trash/Donate list. Divide and conquer."},
+  {icon:"🚫",text:"Nothing new comes into the basement during this project. Not one box."},
+  {icon:"🏆",text:"Celebrate every phase. The pool table moment is a big deal — mark it."},
+  {icon:"❤️",text:"This is a team project, not a blame game. You're both building something better together."}
+];
+
+const QUOTES = [
+  {icon:"🌱",text:"A journey of a thousand miles begins with a single step.",attr:"— Lao Tzu"},
+  {icon:"🏡",text:"The objective of cleaning is not just to clean, but to feel happiness living within that environment.",attr:"— Marie Kondo"},
+  {icon:"💪",text:"You don't have to see the whole staircase. Just take the first step.",attr:"— Martin Luther King Jr."},
+  {icon:"✨",text:"Outer order contributes to inner calm.",attr:"— Gretchen Rubin"},
+  {icon:"🎯",text:"Start where you are. Use what you have. Do what you can.",attr:"— Arthur Ashe"},
+  {icon:"🌿",text:"Have nothing in your houses that you do not know to be useful or believe to be beautiful.",attr:"— William Morris"},
+  {icon:"🔑",text:"For every minute spent organizing, an hour is earned.",attr:"— Benjamin Franklin"},
+  {icon:"🌻",text:"The secret of getting ahead is getting started.",attr:"— Mark Twain"},
+  {icon:"🏠",text:"Home is where love resides, memories are created, and laughter never ends.",attr:"— Unknown"},
+  {icon:"🌈",text:"Clutter is nothing more than postponed decisions.",attr:"— Barbara Hemphill"}
+];
+
+// ── STATE ──────────────────────────────────────────────
+let tasks = {}, zones = {}, sellItems = [], isDark = false;
+
+function load() {
+  try {
+    const t = localStorage.getItem('bsmt_v2_tasks'); if (t) tasks = JSON.parse(t);
+    const z = localStorage.getItem('bsmt_v2_zones'); if (z) zones = JSON.parse(z);
+    const s = localStorage.getItem('bsmt_v2_sell');  if (s) sellItems = JSON.parse(s);
+    const d = localStorage.getItem('bsmt_v2_dark');  if (d) isDark = JSON.parse(d);
+  } catch(e) {}
+}
+function save() {
+  try {
+    localStorage.setItem('bsmt_v2_tasks', JSON.stringify(tasks));
+    localStorage.setItem('bsmt_v2_zones', JSON.stringify(zones));
+    localStorage.setItem('bsmt_v2_sell',  JSON.stringify(sellItems));
+    localStorage.setItem('bsmt_v2_dark',  JSON.stringify(isDark));
+  } catch(e) {}
+}
+
+// ── THEME ──────────────────────────────────────────────
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.getElementById('theme-btn').textContent = isDark ? '☀️ Light' : '🌙 Dark';
+}
+function toggleTheme() {
+  isDark = !isDark; save(); applyTheme();
+}
+
+// ── QUOTE ──────────────────────────────────────────────
+function renderQuote() {
+  const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+  document.getElementById('quote-icon').textContent = q.icon;
+  document.getElementById('quote-text').textContent = '"' + q.text + '"';
+  document.getElementById('quote-attr').textContent = q.attr;
+}
+
+// ── TABS ──────────────────────────────────────────────
+function switchTab(tab) {
+  const tabs = ['phases','zones','sell','rules'];
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', tabs[i] === tab));
+  document.querySelectorAll('.section').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = 'none';
+  });
+  const el = document.getElementById('tab-'+tab);
+  el.style.display = 'block';
+  requestAnimationFrame(() => el.classList.add('active'));
+}
+
+// ── OVERALL PROGRESS ──────────────────────────────────
+function updateOverall() {
+  let total = 0, done = 0;
+  PHASES.forEach((ph, pi) => { ph.tasks.forEach((_,ti) => { total++; if (tasks[pi+'-'+ti]) done++; }); });
+  document.getElementById('overall-progress').textContent = Math.round((done/total)*100) + '% complete';
+}
+
+// ── PHASES ────────────────────────────────────────────
+function renderPhases() {
+  const c = document.getElementById('phases-container');
+  c.innerHTML = '';
+  PHASES.forEach((ph, pi) => {
+    const doneCount = ph.tasks.filter((_,ti) => tasks[pi+'-'+ti]).length;
+    const pct = Math.round((doneCount / ph.tasks.length) * 100);
+    const complete = doneCount === ph.tasks.length;
+    const div = document.createElement('div');
+    div.className = 'phase-card';
+    div.innerHTML = `
+      <div class="phase-head">
+        <span class="phase-badge" style="${ph.badgeStyle}">${ph.badge}</span>
+        <span class="phase-title">${ph.title}</span>
+      </div>
+      <p class="phase-desc">${ph.desc}</p>
+      ${ph.tasks.map((t,ti) => `
+        <div class="task">
+          <input type="checkbox" id="t${pi}-${ti}" ${tasks[pi+'-'+ti] ? 'checked' : ''} onchange="toggleTask(${pi},${ti})">
+          <label class="${tasks[pi+'-'+ti] ? 'done' : ''}" for="t${pi}-${ti}">${t}</label>
+        </div>`).join('')}
+      <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <p class="bar-label">${doneCount} of ${ph.tasks.length} tasks · ${pct}%</p>
+      ${complete ? '<div class="phase-complete-badge">✅ Phase complete — amazing work!</div>' : ''}
+    `;
+    c.appendChild(div);
+  });
+  updateOverall();
+}
+
+let prevPhaseDone = {};
+function toggleTask(pi, ti) {
+  const key = pi+'-'+ti;
+  tasks[key] = !tasks[key];
+  // Check if phase just completed
+  const ph = PHASES[pi];
+  const nowDone = ph.tasks.every((_,ti2) => tasks[pi+'-'+ti2]);
+  const wasDone = prevPhaseDone[pi];
+  if (nowDone && !wasDone) launchConfetti();
+  prevPhaseDone[pi] = nowDone;
+  save(); renderPhases();
+}
+
+// ── ZONES ─────────────────────────────────────────────
+function renderZones() {
+  document.getElementById('zone-grid').innerHTML = ZONES.map(z => `
+    <div class="zone-card ${zones[z.id] ? 'cleared' : ''}" onclick="toggleZone('${z.id}')">
+      <div class="zi">${z.icon}</div>
+      <div class="zn">${z.name}</div>
+      <div class="zs">${zones[z.id] ? '✓ Cleared!' : 'Not yet'}</div>
+    </div>`).join('');
+}
+function toggleZone(id) {
+  const wasCleared = zones[id];
+  zones[id] = !zones[id];
+  if (!wasCleared) launchConfetti();
+  save(); renderZones();
+}
+
+// ── SELL ──────────────────────────────────────────────
+function renderSell() {
+  const counts = {pending:0,listed:0,sold:0,donate:0};
+  sellItems.forEach(i => counts[i.status] = (counts[i.status]||0)+1);
+  document.getElementById('sell-stats').innerHTML = `
+    <div class="stat"><div class="stat-n">${counts.pending}</div><div class="stat-l">to list</div></div>
+    <div class="stat"><div class="stat-n">${counts.listed}</div><div class="stat-l">listed</div></div>
+    <div class="stat"><div class="stat-n">${counts.sold}</div><div class="stat-l">sold</div></div>
+    <div class="stat"><div class="stat-n">${counts.donate}</div><div class="stat-l">donating</div></div>`;
+  const c = document.getElementById('sell-list-container');
+  if (!sellItems.length) { c.innerHTML = '<div class="empty"><span>🏷</span>No items yet — add your first one above.</div>'; return; }
+  const bl = {pending:'b-pending',listed:'b-listed',sold:'b-sold',donate:'b-donate'};
+  const sl = {pending:'To list',listed:'Listed',sold:'Sold ✓',donate:'Donating'};
+  c.innerHTML = `<table>
+    <thead><tr><th>Item</th><th>Price</th><th>Platform</th><th>Deadline</th><th>Status</th><th></th></tr></thead>
+    <tbody>${sellItems.map((item,i) => `<tr>
+      <td style="font-weight:600">${item.name}</td>
+      <td>${item.price||'—'}</td>
+      <td style="color:var(--text2)">${item.platform||'—'}</td>
+      <td style="color:var(--text2)">${item.deadline||'—'}</td>
+      <td><span class="badge ${bl[item.status]}">${sl[item.status]}</span></td>
+      <td><button class="del-btn" onclick="delItem(${i})" title="Remove">×</button></td>
+    </tr>`).join('')}</tbody></table>`;
+}
+function addSellItem() {
+  const name = document.getElementById('item-name').value.trim();
+  if (!name) return;
+  sellItems.push({ name, price: document.getElementById('item-price').value.trim(), status: document.getElementById('item-status').value, platform: document.getElementById('item-platform').value.trim(), deadline: document.getElementById('item-deadline').value.trim() });
+  ['item-name','item-price','item-platform','item-deadline'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('item-status').value = 'pending';
+  save(); renderSell();
+}
+function delItem(i) { sellItems.splice(i,1); save(); renderSell(); }
+
+// ── RULES ─────────────────────────────────────────────
+function renderRules() {
+  document.getElementById('rules-container').innerHTML = RULES.map(r =>
+    `<div class="rule"><span class="rule-icon">${r.icon}</span><span class="rule-text">${r.text}</span></div>`
+  ).join('');
+}
+
+// ── CONFETTI ──────────────────────────────────────────
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = [];
+  const colors = ['#5C7A2E','#D4A843','#8AB04A','#E07040','#6AAAD8','#A87AD8','#4ADAB0','#E8C840'];
+  for (let i = 0; i < 120; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: -10 - Math.random() * 100,
+      w: 8 + Math.random() * 8,
+      h: 4 + Math.random() * 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * Math.PI * 2,
+      vx: (Math.random() - 0.5) * 4,
+      vy: 2 + Math.random() * 4,
+      vr: (Math.random() - 0.5) * 0.2,
+      opacity: 1
+    });
+  }
+  let frame;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    pieces.forEach(p => {
+      if (p.y < canvas.height + 20) {
+        alive = true;
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        p.vy += 0.08;
+        if (p.y > canvas.height * 0.7) p.opacity -= 0.015;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+      }
+    });
+    if (alive) frame = requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  if (frame) cancelAnimationFrame(frame);
+  draw();
+}
+
+// ── INIT ──────────────────────────────────────────────
+load();
+applyTheme();
+renderQuote();
+PHASES.forEach((ph,pi) => { prevPhaseDone[pi] = ph.tasks.every((_,ti) => tasks[pi+'-'+ti]); });
+renderPhases();
+renderZones();
+renderSell();
+renderRules();
+</script>
+</body>
+</html>
